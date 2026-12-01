@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>High Risk Watchlist</title>
+</head>
+<body>
+    <h2>High Risk IP Watchlist</h2>
+
+    <a href="/admin">Back to Admin</a>
+
+    <br><br>
+
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>ID</th>
+            <th>IP</th>
+            <th>Abuse Score</th>
+            <th>Risk Level</th>
+            <th>Added Time</th>
+        </tr>
+
+        {% for row in data %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

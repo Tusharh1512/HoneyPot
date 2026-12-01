@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IP Lookup</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #e0e0e0;
+            padding: 25px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #00e5ff;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #b0bec5;
+            margin-bottom: 25px;
+        }
+
+        .nav {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .nav a {
+            color: #00e5ff;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+
+        .lookup-box {
+            max-width: 500px;
+            margin: auto;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(12px);
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        input {
+            width: 70%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 12px 15px;
+            border: none;
+            border-radius: 8px;
+            background: #00e5ff;
+            color: #002f36;
+            font-weight: bold;
+            cursor: pointer;
+            margin-left: 5px;
+        }
+
+        button:hover {
+            background: #00bcd4;
+        }
+
+        .result {
+            margin-top: 20px;
+            background: rgba(255,255,255,0.12);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .result p {
+            margin: 8px 0;
+        }
+
+        .clean {
+            color: #00ff88;
+            font-weight: bold;
+        }
+
+        .risk {
+            color: #ff4d4d;
+            font-weight: bold;
+        }
+
+        .ip-highlight {
+            color: #00e5ff;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🌐 Manual IP Reputation Lookup</h1>
+<p class="subtitle">Check IP threat intelligence instantly</p>
+
+<div class="nav">
+    <a href="/">Login</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/live">Live Monitor</a>
+    <a href="/admin">Admin Panel</a>
+</div>
+
+<div class="lookup-box">
+
+    <form method="POST">
+        <input type="text" name="ip" placeholder="Enter IP (e.g. 8.8.8.8)" required>
+        <button type="submit">Check</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <p><b>IP:</b> <span class="ip-highlight">{{ ip }}</span></p>
+        <p><b>Country:</b> {{ result.country }}</p>
+        <p><b>ISP:</b> {{ result.isp }}</p>
+        <p><b>Domain:</b> {{ result.domain }}</p>
+        <p><b>Usage Type:</b> {{ result.usage_type }}</p>
+        <p><b>Total Reports:</b> {{ result.total_reports }}</p>
+        <p><b>Abuse Score:</b> {{ result.abuse_score }}</p>
+
+        <p><b>Risk Level:</b>
+            {% if result.risk_level == "Clean" %}
+                <span class="clean">Clean</span>
+            {% else %}
+                <span class="risk">{{ result.risk_level }}</span>
+            {% endif %}
+        </p>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

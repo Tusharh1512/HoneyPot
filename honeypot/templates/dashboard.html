@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Threat Intelligence Dashboard</title>
+    <meta http-equiv="refresh" content="10">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #e0e0e0;
+            padding: 25px;
+            margin: 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #00e5ff;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #b0bec5;
+            margin-bottom: 30px;
+        }
+
+        .nav {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .nav a {
+            color: #00e5ff;
+            text-decoration: none;
+            margin: 0 12px;
+            font-weight: bold;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.10);
+            backdrop-filter: blur(12px);
+            padding: 22px;
+            border-radius: 16px;
+            box-shadow: 0px 8px 24px rgba(0,0,0,0.35);
+            border: 1px solid rgba(255,255,255,0.18);
+        }
+
+        .card h2 {
+            color: #00e5ff;
+            margin-top: 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 10px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: rgba(255,255,255,0.12);
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .count {
+            background: #00e5ff;
+            color: #102027;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .live {
+            color: #00ff88;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #b0bec5;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🚨 Threat Intelligence Dashboard</h1>
+<p class="subtitle">
+    Live Honeypot Monitoring Panel | Auto-refresh every <span class="live">10 seconds</span>
+</p>
+
+<div class="nav">
+    <a href="/admin">Admin Logs</a>
+    <a href="/">Login Page</a>
+    <a href="/live">Live Monitor</a>
+    <a href="/check-ip">Check IP</a>
+    <a href="/export">Export CSV</a>
+</div>
+
+<div class="container">
+
+    <div class="card">
+        <h2>🌍 Attacks by Country</h2>
+        <ul>
+            {% for country, count in country_data %}
+            <li>
+                <span>{{ country }}</span>
+                <span class="count">{{ count }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>⚠️ Threat Score Distribution</h2>
+        <ul>
+            {% for risk, count in risk_data %}
+            <li>
+                <span>{{ risk }}</span>
+                <span class="count">{{ count }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>📅 Attacks Over Time</h2>
+        <ul>
+            {% for date, count in time_data %}
+            <li>
+                <span>{{ date }}</span>
+                <span class="count">{{ count }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>🖥️ Top Attacking IPs</h2>
+        <ul>
+            {% for ip, count in top_ips %}
+            <li>
+                <span>{{ ip }}</span>
+                <span class="count">{{ count }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</div>
+
+<p class="footer">
+    Honeypot with Threat Intelligence | Real-time Attack Analysis Dashboard
+</p>
+
+</body>
+</html>

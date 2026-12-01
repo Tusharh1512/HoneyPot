@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Honeypot Admin Panel</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #e0e0e0;
+            padding: 25px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #00e5ff;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #b0bec5;
+            margin-bottom: 25px;
+        }
+
+        .nav {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .nav a {
+            color: #00e5ff;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+
+        .table-box {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 20px;
+            overflow-x: auto;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: white;
+            font-size: 14px;
+        }
+
+        th {
+            background: rgba(0,229,255,0.2);
+            color: #00e5ff;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        tr:hover {
+            background: rgba(255,255,255,0.12);
+        }
+
+        /* STATUS BADGES */
+        .badge-clean {
+            background: #00ff88;
+            color: #06251a;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .badge-risk {
+            background: #ff4d4d;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .badge-yes {
+            background: #ff9800;
+            color: black;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .badge-no {
+            background: #607d8b;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .ip-highlight {
+            color: #00e5ff;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #b0bec5;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🛡️ Honeypot Intelligence Panel</h1>
+<p class="subtitle">Captured Attacks with Enriched Threat Intelligence</p>
+
+<div class="nav">
+    <a href="/">Login</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/live">Live Monitor</a>
+    <a href="/check-ip">Manual IP Lookup</a>
+    <a href="/export">Export CSV</a>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Local IP</th>
+                <th>Real IP</th>
+                <th>Username</th>
+                <th>Password</th>
+                <th>Country</th>
+                <th>ISP</th>
+                <th>Domain</th>
+                <th>Usage</th>
+                <th>Reports</th>
+                <th>Score</th>
+                <th>Risk</th>
+                <th>Brute</th>
+                <th>Time</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for log in logs %}
+            <tr>
+                <td>{{ log[0] }}</td>
+                <td>{{ log[1] }}</td>
+                <td class="ip-highlight">{{ log[2] }}</td>
+                <td>{{ log[3] }}</td>
+                <td>{{ log[4] }}</td>
+                <td>{{ log[5] }}</td>
+                <td>{{ log[6] }}</td>
+                <td>{{ log[7] }}</td>
+                <td>{{ log[8] }}</td>
+                <td>{{ log[9] }}</td>
+                <td>{{ log[11] }}</td>
+
+                <td>
+                    {% if log[12] == "Clean" %}
+                        <span class="badge-clean">{{ log[12] }}</span>
+                    {% else %}
+                        <span class="badge-risk">{{ log[12] }}</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if log[13] == "YES" %}
+                        <span class="badge-yes">YES</span>
+                    {% else %}
+                        <span class="badge-no">NO</span>
+                    {% endif %}
+                </td>
+
+                <td>{{ log[14] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<p class="footer">
+    Honeypot with Threat Intelligence | Admin Monitoring Panel
+</p>
+
+</body>
+</html>
